@@ -5,27 +5,30 @@ import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-gsap.registerPlugin(ScrollTrigger);
-
 const Stats = () => {
   const container = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
-    gsap.from('.stat-card', {
-      scrollTrigger: {
-        trigger: container.current,
-        start: 'top 80%',
-      },
-      opacity: 0,
-      y: 30,
-      duration: 0.8,
-      stagger: 0.2,
-      ease: 'power3.out',
-    });
+    gsap.registerPlugin(ScrollTrigger);
+    
+    gsap.fromTo('.stat-card', 
+      { opacity: 0, y: 30 },
+      {
+        scrollTrigger: {
+          trigger: container.current,
+          start: 'top 85%',
+        },
+        opacity: 1,
+        y: 0,
+        duration: 0.8,
+        stagger: 0.2,
+        ease: 'power3.out',
+      }
+    );
   }, { scope: container });
 
   return (
-    <section ref={container} className="py-16 px-6 md:px-16 max-w-7xl mx-auto">
+    <section ref={container} className="pb-16 pt-4 px-6 md:px-16 max-w-7xl mx-auto">
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="stat-card glass-card p-8 rounded-2xl flex flex-col items-center md:items-start">
           <span className="material-symbols-outlined text-4xl text-primary mb-4">hub</span>

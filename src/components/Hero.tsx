@@ -17,7 +17,7 @@ const Hero = () => {
   }, { scope: container });
 
   return (
-    <header ref={container} className="relative pt-32 pb-20 overflow-hidden">
+    <header ref={container} className="relative pt-32 pb-4 overflow-hidden">
       <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
         <div className="absolute top-[-10%] left-[-5%] w-[40vw] h-[40vw] bg-primary/10 rounded-full blur-[100px]"></div>
         <div className="absolute bottom-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-tertiary/10 rounded-full blur-[120px]"></div>
